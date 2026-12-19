@@ -63,7 +63,7 @@
     const langs = LANGS.map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l === state.lang}" lang="${l}">${LANG_LABELS[l]}</button>`).join("");
     $("#site-header").innerHTML = `
       <div class="container">
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span>${esc(state.site.name)}</a>
+        <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="75" height="44">${esc(state.site.name)}</a>
         <nav class="nav" id="nav" aria-label="Menu">${links}<a class="btn btn--primary" href="contact.html">${esc(t("nav.book"))}</a></nav>
         <div class="header-actions">
           <div class="lang-switch" role="group" aria-label="Langue / Language">${langs}</div>
@@ -87,7 +87,7 @@
       <div class="container">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span>${esc(state.site.name)}</a>
+            <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="75" height="44">${esc(state.site.name)}</a>
             <p>${esc(t("footer.tagline"))}</p>
             <p>${esc(t("footer.designed"))}</p>
           </div>

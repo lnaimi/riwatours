@@ -275,3 +275,9 @@ p { margin: 0 0 var(--space-4); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Logo de l'ancien site (MRT) */
+.brand-logo { height: 40px; width: auto; flex: none; }
+.site-footer .brand-logo { background: var(--sand-50); border-radius: var(--radius-sm); padding: 4px 8px; height: 48px; box-sizing: content-box; }
+.admin-top .brand-logo { background: var(--sand-50); border-radius: 6px; padding: 2px 6px; height: 30px; box-sizing: content-box; }
+@media (max-width: 420px) { .site-header .brand-logo { height: 32px; } }

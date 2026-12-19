@@ -68,7 +68,7 @@
       headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + c.token, "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) }
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error((json.message || "Erreur GitHub") + " (" + res.status + ")");
+    if (!res.ok) throw new Error((json.message || "Erreur de publication") + " (" + res.status + ")");
     return json;
   }
   async function ghRead(file) {
@@ -93,7 +93,7 @@
         Object.assign(state, { site, tours, admin, source: "github" });
         return;
       } catch (e) {
-        toast("Lecture GitHub impossible, chargement des fichiers du site : " + e.message, true);
+        toast("Lecture de la version publiée impossible, chargement des fichiers du site : " + e.message, true);
       }
     }
     const get = (f) => fetch("../" + f, { cache: "no-cache" }).then((r) => r.json());
@@ -314,9 +314,9 @@
   function tabGithub() {
     const c = gh();
     $("#panel").innerHTML = `
-      <div class="panel-head"><h2>Connexion GitHub</h2></div>
+      <div class="panel-head"><h2>Publication</h2></div>
       <div class="card stack" style="max-width:720px">
-        <p>Le site est hébergé sur GitHub Pages : pour enregistrer vos modifications, le dashboard écrit directement les fichiers <code>data/*.json</code> du dépôt. Il a besoin d'un <strong>jeton d'accès GitHub</strong>, stocké uniquement dans ce navigateur.</p>
+        <p>Pour publier vos modifications, le dashboard enregistre directement les fichiers de contenu du site. Il a besoin d'un <strong>jeton d'accès</strong> (à créer une seule fois par appareil), stocké uniquement dans ce navigateur.</p>
         <ol class="help" style="padding-left:18px">
           <li>Sur GitHub : <em>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</em>.</li>
           <li><em>Repository access</em> : sélectionnez uniquement le dépôt du site.</li>
@@ -325,7 +325,7 @@
         </ol>
         <form id="gh-form" class="stack">
           <div class="grid-2">
-            <div class="field"><label for="g-owner">Propriétaire (compte GitHub)</label><input id="g-owner" name="owner" value="${esc(c.owner)}" required></div>
+            <div class="field"><label for="g-owner">Propriétaire (compte)</label><input id="g-owner" name="owner" value="${esc(c.owner)}" required></div>
             <div class="field"><label for="g-repo">Dépôt</label><input id="g-repo" name="repo" value="${esc(c.repo)}" required></div>
             <div class="field"><label for="g-branch">Branche</label><input id="g-branch" name="branch" value="${esc(c.branch)}" required></div>
             <div class="field"><label for="g-token">Jeton d'accès</label><input id="g-token" name="token" type="password" value="${esc(c.token)}" autocomplete="off" required></div>
@@ -334,10 +334,10 @@
             <button class="btn btn--primary" type="submit">Enregistrer et tester</button>
             <button class="btn btn--outline" type="button" id="gh-forget">Oublier le jeton sur cet appareil</button>
           </div>
-          <p class="help">Données actuellement chargées depuis : <strong>${state.source === "github" ? "GitHub (version la plus récente)" : "les fichiers du site"}</strong>.</p>
+          <p class="help">Données actuellement chargées depuis : <strong>${state.source === "github" ? "la version publiée la plus récente" : "les fichiers du site"}</strong>.</p>
         </form>
         <hr style="border:0;border-top:1px solid var(--line);width:100%">
-        <p class="help">Sans connexion GitHub, vous pouvez quand même télécharger les fichiers modifiés et les déposer à la main dans le dossier <code>data/</code> du dépôt.</p>
+        <p class="help">Sans jeton, vous pouvez quand même télécharger les fichiers modifiés et les déposer à la main dans le dossier <code>data/</code> du dépôt.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn--outline btn--sm" type="button" data-dl="site">Télécharger site.json</button>
           <button class="btn btn--outline btn--sm" type="button" data-dl="tours">Télécharger tours.json</button>
@@ -353,7 +353,7 @@
         if (!repo.permissions || !repo.permissions.push) throw new Error("Le jeton n'a pas le droit d'écriture sur ce dépôt.");
         if (state.dirty.size === 0) { await loadAll(); }
         else { await Promise.all(Object.values(FILES).map((file) => ghApi(`contents/${file}?ref=${encodeURIComponent(cfg.branch)}`).then((j) => (state.sha[file] = j.sha)))); }
-        toast("Connexion GitHub OK ✓");
+        toast("Connexion OK ✓");
         tabGithub();
       } catch (err) { toast("Échec : " + err.message, true); }
     });
@@ -376,13 +376,13 @@
         <div class="field"><label for="p-new">Nouveau mot de passe (10 caractères min.)</label><input id="p-new" type="password" minlength="10" autocomplete="new-password" required></div>
         <div class="field"><label for="p-new2">Confirmer</label><input id="p-new2" type="password" minlength="10" autocomplete="new-password" required></div>
         <button class="btn btn--primary" type="submit">Changer le mot de passe</button>
-        <p class="help">Le mot de passe est stocké sous forme d'empreinte (SHA-256) dans <code>data/admin.json</code>. Le changement est publié immédiatement sur GitHub.</p>
+        <p class="help">Le mot de passe est stocké sous forme d'empreinte (SHA-256) dans <code>data/admin.json</code>. Le changement est publié immédiatement.</p>
       </form>`;
     $("#pw-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if ((await sha256($("#p-old").value)) !== state.admin.passwordHash) return toast("Mot de passe actuel incorrect.", true);
       if ($("#p-new").value !== $("#p-new2").value) return toast("Les deux mots de passe ne correspondent pas.", true);
-      if (!ghReady()) return toast("Configurez d'abord la connexion GitHub.", true);
+      if (!ghReady()) return toast("Configurez d'abord l'onglet Publication.", true);
       try {
         const admin = { passwordHash: await sha256($("#p-new").value) };
         await ghWrite(FILES.admin, admin, "Dashboard : changement du mot de passe");
@@ -397,7 +397,7 @@
   /* ---------- publication ---------- */
   async function publish() {
     if (state.dirty.size === 0) return toast("Aucune modification à publier.");
-    if (!ghReady()) { state.tab = "github"; renderTab(); return toast("Configurez la connexion GitHub pour publier.", true); }
+    if (!ghReady()) { state.tab = "github"; renderTab(); return toast("Configurez l'onglet Publication pour publier.", true); }
     const btn = $("#btn-publish");
     btn.disabled = true; btn.textContent = "Publication…";
     try {
