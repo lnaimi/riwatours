@@ -1,0 +1,42 @@
+[
+  {
+    "id": "nuit-campement-berbere-merzouga",
+    "published": true,
+    "featured": true,
+    "category": "desert",
+    "durationDays": 2,
+    "departure": "Merzouga",
+    "maxGroup": 20,
+    "difficulty": "easy",
+    "price": 790,
+    "oldPrice": 850,
+    "currency": "MAD",
+    "privateOption": true,
+    "cover": "https://images.unsplash.com/photo-1559586616-361e18714958?auto=format&fit=crop&w=1600&q=75",
+    "gallery": [
+      "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Nuit en campement berbère dans les dunes de Merzouga",
+        "short": "Balade à dos de dromadaire au coucher du soleil, dîner traditionnel et nuit sous la tente dans l'Erg Chebbi.",
+        "description": "Départ de Merzouga en fin d'après-midi pour une balade à dos de dromadaire à travers les dunes de l'Erg Chebbi. Arrivée au campement à la tombée de la nuit : dîner marocain, musique autour du feu et nuit sous une tente berbère. Réveil pour le lever du soleil sur les dunes, petit-déjeuner puis retour.",
+        "highlights": ["Balade à dos de dromadaire", "Dîner marocain traditionnel", "Nuit sous une tente berbère", "Lever du soleil sur les dunes"]
+      },
+      "en": {
+        "title": "Night in a Berber camp in the Merzouga dunes",
+        "short": "Camel ride at sunset, traditional dinner and a night in a tent in the Erg Chebbi.",
+        "description": "Leave Merzouga in the late afternoon for a camel ride through the Erg Chebbi dunes. Arrive at camp at nightfall: Moroccan dinner, music around the fire and a night in a Berber tent. Wake up for sunrise over the dunes, have breakfast, then head back.",
+        "highlights": ["Camel ride", "Traditional Moroccan dinner", "Night in a Berber tent", "Sunrise over the dunes"]
+      },
+      "es": {
+        "title": "Noche en campamento bereber en las dunas de Merzouga",
+        "short": "Paseo en dromedario al atardecer, cena tradicional y noche en jaima en el Erg Chebbi.",
+        "description": "Salida de Merzouga al final de la tarde para un paseo en dromedario por las dunas del Erg Chebbi. Llegada al campamento al anochecer: cena marroquí, música alrededor del fuego y noche en una jaima bereber. Despertar para ver el amanecer sobre las dunas, desayuno y regreso.",
+        "highlights": ["Paseo en dromedario", "Cena marroquí tradicional", "Noche en jaima bereber", "Amanecer sobre las dunas"]
+      }
+    }
+  }
+]
